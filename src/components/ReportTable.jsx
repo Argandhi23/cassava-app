@@ -67,4 +67,5 @@ const ReportTable = ({ data, formatRupiah, formatTime, formatDateID, onEdit, onD
   );
 };
 
-export default ReportTable;
+
+export default ReportTable; 
