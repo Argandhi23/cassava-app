@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 
-const ReportTable = ({ data, formatRupiah, formatTime, onEdit, onDelete, PRICE_PER_ITEM }) => {
+const ReportTable = ({ data, formatRupiah, formatTime, formatDateID, onEdit, onDelete, PRICE_PER_ITEM }) => {
   if (!data || data.length === 0) {
     return <div className="p-10 text-center text-gray-400 text-sm">Tidak ada data laporan.</div>;
   }
@@ -14,6 +14,7 @@ const ReportTable = ({ data, formatRupiah, formatTime, onEdit, onDelete, PRICE_P
             <th className="p-4 rounded-tl-xl">Tanggal</th>
             <th className="p-4 text-center">Prod</th>
             <th className="p-4 text-center">Jual</th>
+            <th className="p-4 text-center bg-gray-900">Sisa</th> {/* Kolom Sisa */}
             <th className="p-4">Omset</th>
             <th className="p-4">Biaya</th>
             <th className="p-4">Profit</th>
@@ -24,10 +25,13 @@ const ReportTable = ({ data, formatRupiah, formatTime, onEdit, onDelete, PRICE_P
           {data.map((item, idx) => {
             const omset = item.sold * PRICE_PER_ITEM;
             const profit = omset - item.expense;
+            const sisa = item.production - item.sold;
+
             return (
               <tr key={item.id} className={`border-b border-gray-100 hover:bg-emerald-50/30 transition ${idx % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}>
                 <td className="p-4">
-                  <div className="font-bold text-gray-900">{item.date}</div>
+                  {/* Format Tanggal Indonesia */}
+                  <div className="font-bold text-gray-900 whitespace-nowrap">{formatDateID(item.date)}</div>
                   <div className="text-[10px] text-gray-400">{formatTime(item.created_at)}</div>
                 </td>
                 <td className="p-4 text-center font-medium">
@@ -35,6 +39,12 @@ const ReportTable = ({ data, formatRupiah, formatTime, onEdit, onDelete, PRICE_P
                 </td>
                 <td className="p-4 text-center font-bold text-gray-900">
                   {item.sold}
+                </td>
+                {/* Kolom Sisa */}
+                <td className="p-4 text-center font-bold">
+                   <span className={`py-1 px-2 rounded-md text-[10px] ${sisa > 0 ? 'bg-orange-100 text-orange-600' : 'bg-gray-100 text-gray-400'}`}>
+                     {sisa}
+                   </span>
                 </td>
                 <td className="p-4 font-medium text-gray-600">{formatRupiah(omset)}</td>
                 <td className="p-4 text-red-500 font-medium">

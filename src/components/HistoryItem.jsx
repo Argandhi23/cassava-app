@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pencil, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 
-const HistoryItem = ({ data, formatRupiah, formatTime, PRICE_PER_ITEM, onEdit, onDelete }) => {
+const HistoryItem = ({ data, formatRupiah, formatTime, formatDateID, PRICE_PER_ITEM, onEdit, onDelete }) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const totalOmset = data.sold * PRICE_PER_ITEM;
   const profit = totalOmset - data.expense;
@@ -19,7 +19,8 @@ const HistoryItem = ({ data, formatRupiah, formatTime, PRICE_PER_ITEM, onEdit, o
             {formatTime(data.created_at)}
           </div>
           <div>
-            <p className="font-bold text-gray-900 text-sm">{data.date}</p>
+            {/* Format Tanggal Indonesia */}
+            <p className="font-bold text-gray-900 text-sm">{formatDateID(data.date)}</p>
             <p className="text-xs text-emerald-600 font-bold mt-0.5">+{formatRupiah(profit)} <span className="text-gray-400 font-normal">Profit</span></p>
           </div>
         </div>
